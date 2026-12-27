@@ -45,7 +45,7 @@ Designed to take 90 minutes each.
 |---|---|---|---|---|---|
 | `mock1` | inventory | 5 | TTL, backup and restore | 25 | 25/25 |
 | `mock2` | key-value store | 5 | version history and transactions | 30 | not finished |
-| `mock4` | support tickets | 5 | action log, state at a point in time | 27 | 27/27 |
+| `mock4` | support tickets | 5 | action log, state at a point in time | 28 | 28/28 |
 
 ## Recurring patterns
 

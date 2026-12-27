@@ -107,6 +107,14 @@ class Level1(unittest.TestCase):
         self.assertFalse(self.t.close(4, "T1"))
         self.assertFalse(self.t.close(4, "nope"))
 
+    def test_create_duplicate_of_closed(self):
+        self.t.create(1, "T1", "A", "ann")
+        self.t.close(2, "T1")
+        self.assertFalse(self.t.create(3, "T1", "B", "beth"))
+        got = self.t.get(4, "T1")
+        self.assertEqual(got["title"], "A")
+        self.assertEqual(got["status"], "closed")
+
 
 class Level2(unittest.TestCase):
     def setUp(self):

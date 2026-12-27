@@ -26,8 +26,7 @@ class TicketSystem:
         True if created; False if that id already exists.
         """
         # TODO: implement this method
-        ti = self._open(timestamp, ticket_id)
-        if ti is not None:
+        if ticket_id in self.ticket:
             return False
         self.ticket[ticket_id] = {
             "title": title,
