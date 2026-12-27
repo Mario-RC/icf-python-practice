@@ -54,8 +54,7 @@ class TicketSystem:
             "reporter": ti["reporter"],
             "status": ti["status"],
             "assignee": ti["assignee"],
-            "priority": 0,
-            "log": ti["log"]
+            "priority": ti["priority"]
         }
 
     def close(self, timestamp, ticket_id):
@@ -206,9 +205,10 @@ class TicketSystem:
             return None
         status = None
         for ts, st in ti["log"]:        
-            if ts == at:
-                if st == "created":
-                    status = "open"
-                if st == "closed":
-                    status = "closed"
+            if ts > at:
+                break
+            if st == "created":
+                status = "open"
+            if st == "closed":
+                status = "closed"
         return status
